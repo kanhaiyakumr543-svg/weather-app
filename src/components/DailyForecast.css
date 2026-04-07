@@ -1,0 +1,22 @@
+.daily-section { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius-xl); padding: 22px; }
+.section-title { font-size: 13px; font-weight: 500; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-muted); margin-bottom: 16px; }
+.daily-list { display: flex; flex-direction: column; gap: 2px; }
+.daily-row {
+  display: grid;
+  grid-template-columns: 52px 32px 60px 1fr;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 8px;
+  border-radius: var(--radius-md);
+  cursor: default;
+  transition: background 0.15s;
+}
+.day-name { font-size: 14px; font-weight: 500; color: var(--text-secondary); }
+.day-icon { font-size: 20px; text-align: center; }
+.day-pop { min-width: 60px; }
+.pop-badge { font-size: 11px; color: var(--rain); background: rgba(102,153,255,0.1); padding: 2px 6px; border-radius: 8px; white-space: nowrap; }
+.day-bar-wrap { display: flex; align-items: center; gap: 8px; }
+.day-min, .day-max { font-size: 13px; color: var(--text-muted); white-space: nowrap; min-width: 38px; }
+.day-max { text-align: right; color: var(--text-secondary); }
+.bar-track { flex: 1; height: 4px; background: var(--surface); border-radius: 2px; overflow: hidden; position: relative; }
+.bar-fill { height: 100%; border-radius: 2px; background: linear-gradient(90deg, var(--cool), var(--sky), var(--warm)); transform-origin: left; }

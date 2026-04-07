@@ -1,0 +1,130 @@
+/* HourlyForecast.css — Horizontal scrollable 24-hour strip */
+
+.hourly-section {
+  margin-top: 24px;
+}
+
+.section-title {
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin: 0 0 16px 0;
+  padding: 0 0;
+}
+
+.hourly-scroll {
+  display: flex;
+  gap: 10px;
+  overflow-x: auto;
+  padding-bottom: 8px;
+  scroll-behavior: smooth;
+  -webkit-overflow-scrolling: touch;
+}
+
+.hourly-scroll::-webkit-scrollbar {
+  height: 6px;
+}
+
+.hourly-scroll::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.02);
+  border-radius: 3px;
+}
+
+.hourly-scroll::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 3px;
+}
+
+.hourly-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.hourly-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 12px 10px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  border-radius: 12px;
+  flex-shrink: 0;
+  min-width: 70px;
+  text-align: center;
+  transition: all 0.2s ease;
+  cursor: default;
+}
+
+.hourly-item:hover {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.1);
+  transform: translateY(-3px);
+}
+
+.hourly-item.now {
+  background: linear-gradient(135deg, var(--sky-dim) 0%, rgba(77, 168, 255, 0.2) 100%);
+  border-color: var(--sky);
+  box-shadow: 0 0 16px rgba(77, 168, 255, 0.2);
+}
+
+.hour-time {
+  font-size: 11px;
+  color: var(--text-muted);
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+}
+
+.hourly-item.now .hour-time {
+  color: var(--sky);
+}
+
+.hour-icon {
+  font-size: 24px;
+  display: block;
+  line-height: 1;
+}
+
+.hour-temp {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.hour-pop {
+  font-size: 11px;
+  color: var(--rain);
+  font-weight: 500;
+  display: block;
+  padding-top: 2px;
+}
+
+/* Mobile */
+@media (max-width: 640px) {
+  .section-title {
+    font-size: 16px;
+    margin-bottom: 12px;
+  }
+
+  .hourly-scroll {
+    gap: 8px;
+  }
+
+  .hourly-item {
+    min-width: 60px;
+    padding: 10px 8px;
+    gap: 4px;
+  }
+
+  .hour-icon {
+    font-size: 20px;
+  }
+
+  .hour-temp {
+    font-size: 12px;
+  }
+
+  .hour-pop {
+    font-size: 10px;
+  }
+}

@@ -1,0 +1,12 @@
+.navbar { position: sticky; top: 0; z-index: 50; background: rgba(10,14,26,0.85); backdrop-filter: blur(20px); border-bottom: 1px solid var(--border); }
+.navbar-inner { max-width: 900px; margin: 0 auto; padding: 0 24px; height: 60px; display: flex; align-items: center; gap: 24px; }
+.nav-logo { display: flex; align-items: center; gap: 8px; text-decoration: none; margin-right: auto; }
+.logo-icon { font-size: 20px; }
+.logo-text { font-family: var(--font-display); font-size: 1.2rem; font-weight: 400; color: var(--text-primary); letter-spacing: -0.01em; }
+.nav-links { display: flex; align-items: center; gap: 4px; }
+.nav-link { position: relative; padding: 6px 14px; font-size: 14px; font-weight: 400; color: var(--text-muted); border-radius: 50px; transition: color 0.2s, background 0.2s; text-decoration: none; display: flex; align-items: center; gap: 6px; }
+.nav-link:hover { color: var(--text-secondary); background: rgba(255,255,255,0.04); }
+.nav-link.active { color: var(--text-primary); background: var(--surface); }
+.nav-badge { background: var(--sky-dim); color: var(--sky); border: 1px solid rgba(77,168,255,0.25); font-size: 10px; font-weight: 500; padding: 1px 6px; border-radius: 50px; min-width: 18px; text-align: center; }
+.unit-toggle { width: 44px; height: 28px; background: var(--surface); border: 1px solid var(--border); border-radius: 50px; font-size: 13px; font-weight: 500; color: var(--text-secondary); display: flex; align-items: center; justify-content: center; transition: border-color 0.2s, color 0.2s; overflow: hidden; }
+.unit-toggle:hover { border-color: var(--border-hover); color: var(--text-primary); }

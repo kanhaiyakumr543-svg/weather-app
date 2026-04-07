@@ -1,0 +1,279 @@
+/* FavoritesPage.css — Saved cities + search history */
+
+.favorites-page {
+  animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.favorites-header {
+  margin-bottom: 32px;
+  text-align: center;
+}
+
+.favorites-title {
+  font-size: 32px;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin: 0 0 8px 0;
+  font-family: var(--font-display);
+}
+
+.favorites-sub {
+  font-size: 15px;
+  color: var(--text-secondary);
+  margin: 0;
+}
+
+/* Favorites List */
+.favorites-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 16px;
+  margin-bottom: 40px;
+}
+
+.fav-card {
+  position: relative;
+  overflow: hidden;
+}
+
+.fav-card-body {
+  background: linear-gradient(135deg, var(--card) 0%, var(--surface) 100%);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 16px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  width: 100%;
+  text-align: left;
+  font-family: inherit;
+  position: relative;
+  flex-shrink: 1;
+}
+
+.fav-card-body:hover {
+  border-color: var(--border-hover);
+  background: var(--card-hover);
+  transform: translateY(-4px);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.3);
+}
+
+.fav-city-icon {
+  font-size: 24px;
+  flex-shrink: 0;
+}
+
+.fav-city-info {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.fav-city-name {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--text-primary);
+  display: block;
+}
+
+.fav-city-hint {
+  font-size: 12px;
+  color: var(--text-muted);
+  display: block;
+}
+
+.fav-arrow {
+  color: var(--text-muted);
+  font-size: 14px;
+  flex-shrink: 0;
+  transition: all 0.2s ease;
+}
+
+.fav-card-body:hover .fav-arrow {
+  color: var(--sky);
+  transform: translateX(4px);
+}
+
+.fav-remove {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  background: rgba(244, 67, 54, 0.15);
+  border: 1px solid rgba(244, 67, 54, 0.3);
+  color: #ff6b6b;
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+  opacity: 0;
+}
+
+.fav-card:hover .fav-remove {
+  opacity: 1;
+}
+
+.fav-remove:hover {
+  background: rgba(244, 67, 54, 0.25);
+  border-color: rgba(244, 67, 54, 0.5);
+  transform: scale(1.05);
+}
+
+/* Empty State */
+.empty-state {
+  text-align: center;
+  padding: 60px 20px;
+  animation: slideUp 0.4s ease;
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.empty-icon {
+  font-size: 64px;
+  margin-bottom: 16px;
+  display: block;
+}
+
+.empty-text {
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin: 0 0 8px 0;
+}
+
+.empty-hint {
+  font-size: 14px;
+  color: var(--text-secondary);
+  margin: 0;
+  max-width: 400px;
+  margin-left: auto;
+  margin-right: auto;
+  line-height: 1.5;
+}
+
+/* History Section */
+.history-section {
+  margin-top: 40px;
+  animation: slideUp 0.4s ease 0.1s backwards;
+}
+
+.history-title {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin: 0 0 12px 0;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.history-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.history-chip {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: var(--text-secondary);
+  padding: 8px 14px;
+  border-radius: 20px;
+  cursor: pointer;
+  font-size: 13px;
+  transition: all 0.2s ease;
+  font-family: inherit;
+  white-space: nowrap;
+}
+
+.history-chip:hover {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: var(--sky);
+  color: var(--sky);
+}
+
+.history-chip:active {
+  transform: scale(0.95);
+}
+
+/* Mobile */
+@media (max-width: 640px) {
+  .favorites-page {
+    padding: 0 -4px;
+  }
+
+  .favorites-header {
+    margin-bottom: 24px;
+  }
+
+  .favorites-title {
+    font-size: 24px;
+  }
+
+  .favorites-sub {
+    font-size: 14px;
+  }
+
+  .favorites-list {
+    grid-template-columns: 1fr;
+    gap: 12px;
+    margin-bottom: 32px;
+  }
+
+  .fav-card-body {
+    padding: 13px;
+    gap: 10px;
+  }
+
+  .fav-city-name {
+    font-size: 15px;
+  }
+
+  .fav-remove {
+    width: 24px;
+    height: 24px;
+    font-size: 12px;
+  }
+
+  .empty-state {
+    padding: 40px 20px;
+  }
+
+  .empty-icon {
+    font-size: 48px;
+  }
+
+  .history-section {
+    margin-top: 32px;
+  }
+
+  .history-chips {
+    gap: 6px;
+  }
+
+  .history-chip {
+    padding: 7px 12px;
+    font-size: 12px;
+  }
+}
